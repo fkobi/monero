@@ -56,7 +56,9 @@ if (IOS)
     INCLUDE(CmakeLists_IOS.txt)
 endif()
 
-project(monero)
+project(monero
+  LANGUAGES C CXX ASM
+)
 
 set (COMPILER_CACHE "auto" CACHE STRING "Compiler cache to use: auto, ccache, sccache, or none")
 set_property(CACHE COMPILER_CACHE PROPERTY STRINGS auto ccache sccache none)
@@ -126,8 +128,6 @@ if (USE_CLANG_TIDY_C)
 elseif (USE_CLANG_TIDY_CXX)
 	monero_clang_tidy("CXX")
 endif()
-
-enable_language(C ASM)
 
 # Require C11/C++17 and disable extensions for all targets
 set(CMAKE_C_STANDARD 11)
